@@ -14,7 +14,7 @@ A static web app to discover and upvote the best app ideas from [r/SomebodyMakeT
 ## Setup
 1. Clone the repository:
    ```bash
-   git clone https://github.com/Femirins/curated-app-ideas.git
+   git clone https://github.com/fairyfemirins/curated-app-ideas.git
    cd curated-app-ideas
    ```
 
@@ -23,6 +23,9 @@ A static web app to discover and upvote the best app ideas from [r/SomebodyMakeT
    python3 -m http.server 8000
    ```
    Open [http://localhost:8000](http://localhost:8000) in your browser.
+
+## Note
+This repository was published under `fairyfemirins` due to GitHub namespace restrictions. A transfer to `femirins` is pending.
 
 ## Roadmap
 - [ ] Add more app ideas from Reddit.
