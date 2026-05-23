@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Curated App Ideas</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <style>
+        body {
+            background-color: #f8f9fa;
+        }
+        .idea-card {
+            margin-bottom: 20px;
+            border-left: 4px solid #0d6efd;
+            transition: transform 0.2s;
+        }
+        .idea-card:hover {
+            transform: scale(1.02);
+        }
+        .upvote-btn {
+            cursor: pointer;
+            color: #6c757d;
+        }
+        .upvote-btn.active {
+            color: #0d6efd;
+        }
+        .search-box {
+            margin-bottom: 20px;
+        }
+    </style>
+</head>
+<body>
+    <div class="container mt-5">
+        <h1 class="text-center mb-4">Curated App Ideas</h1>
+        <p class="text-center mb-5">Discover and upvote the best app ideas from <a href="https://www.reddit.com/r/SomebodyMakeThis/" target="_blank">r/SomebodyMakeThis</a>.</p>
+        
+        <div class="row search-box">
+            <div class="col-md-6 offset-md-3">
+                <input type="text" id="search-input" class="form-control" placeholder="Search ideas...">
+            </div>
+        </div>
+        
+        <div class="row" id="ideas-container">
+            <!-- Ideas will be loaded here -->
+        </div>
+    </div>
+    
+    <script>
+        // Mock data for app ideas
+        const ideas = [
+            {
+                title: "A tool that organizes and tags all your screenshots automatically",
+                description: "Uses OCR to scan screenshots, tag them based on content, and organize them into folders.",
+                category: "Productivity",
+                upvotes: 120,
+                redditUrl: "https://www.reddit.com/r/SomebodyMakeThis/comments/1awvfn/"
+            },
+            {
+                title: "Browser extension to block all spoilers for TV shows and movies",
+                description: "Hides social media posts, news articles, and comments containing spoilers for specified TV shows and movies.",
+                category: "Entertainment",
+                upvotes: 95,
+                redditUrl: "https://www.reddit.com/r/SomebodyMakeThis/comments/1awvfo/"
+            },
+            {
+                title: "App to track and visualize personal habits over time",
+                description: "Allows users to input daily habits and generates visual reports to track progress over weeks or months.",
+                category: "Health",
+                upvotes: 80,
+                redditUrl: "https://www.reddit.com/r/SomebodyMakeThis/comments/1awvfp/"
+            },
+            {
+                title: "Automated playlist generator based on mood and activity",
+                description: "Creates custom Spotify or Apple Music playlists based on user-inputted moods, activities, or time of day.",
+                category: "Music",
+                upvotes: 70,
+                redditUrl: "https://www.reddit.com/r/SomebodyMakeThis/comments/1awvfq/"
+            },
+            {
+                title: "Local event discovery app with personalized recommendations",
+                description: "Aggregates local events from various sources and provides personalized recommendations based on user interests.",
+                category: "Social",
+                upvotes: 60,
+                redditUrl: "https://www.reddit.com/r/SomebodyMakeThis/comments/1awvfr/"
+            }
+        ];
+        
+        // Load ideas into the DOM
+        function loadIdeas(ideasToLoad) {
+            const container = document.getElementById('ideas-container');
+            container.innerHTML = '';
+            
+            ideasToLoad.forEach(idea => {
+                const upvoted = localStorage.getItem(`upvoted_${idea.title}`) === 'true';
+                container.innerHTML += `
+                    <div class="col-md-4">
+                        <div class="card idea-card">
+                            <div class="card-body">
+                                <h5 class="card-title"><a href="${idea.redditUrl}" target="_blank">${idea.title}</a></h5>
+                                <p class="card-text">${idea.description}</p>
+                                <p class="card-text"><small class="text-muted">Category: ${idea.category}</small></p>
+                                <div class="d-flex justify-content-between align-items-center">
+                                    <span class="upvote-btn ${upvoted ? 'active' : ''}" onclick="toggleUpvote('${idea.title}')">↑ ${idea.upvotes}</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                `;
+            });
+        }
+        
+        // Toggle upvote
+        function toggleUpvote(title) {
+            const btn = document.querySelector(`.upvote-btn[onclick="toggleUpvote('${title}')"]`);
+            const isUpvoted = localStorage.getItem(`upvoted_${title}`) === 'true';
+            
+            if (isUpvoted) {
+                localStorage.setItem(`upvoted_${title}`, 'false');
+                btn.classList.remove('active');
+                btn.textContent = btn.textContent.replace(/\d+/, match => parseInt(match) - 1);
+            } else {
+                localStorage.setItem(`upvoted_${title}`, 'true');
+                btn.classList.add('active');
+                btn.textContent = btn.textContent.replace(/\d+/, match => parseInt(match) + 1);
+            }
+        }
+        
+        // Search functionality
+        document.getElementById('search-input').addEventListener('input', function() {
+            const searchTerm = this.value.toLowerCase();
+            const filteredIdeas = ideas.filter(idea =>
+                idea.title.toLowerCase().includes(searchTerm) ||
+                idea.description.toLowerCase().includes(searchTerm) ||
+                idea.category.toLowerCase().includes(searchTerm)
+            );
+            loadIdeas(filteredIdeas);
+        });
+        
+        // Initial load
+        loadIdeas(ideas);
+    </script>
+</body>
+</html>
